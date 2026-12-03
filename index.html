@@ -79,7 +79,7 @@
              aria-labelledby="hero-title">
       <div aria-hidden="true" class="absolute inset-0 -z-10">
         <div class="blob absolute top-24 left-8 w-72 h-72 bg-[#800020]/25 rounded-full blur-3xl"></div>
-        <div class="blob absolute bottom-10 right-8 w-96 h-96 bg-[#6e0d25]/20 rounded-full blur-3xl" style="animation-delay: -5s"></div>
+        <div class="blob blob--delayed absolute bottom-10 right-8 w-96 h-96 bg-[#6e0d25]/20 rounded-full blur-3xl"></div>
       </div>
 
       <div class="max-w-4xl text-center reveal">
@@ -92,7 +92,7 @@
           I study Information Systems, think in chess strategies, and blend logic with creativity in code.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#about" class="btn-primary min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full text-[#f2efea] font-semibold" data-i18n="hero_cta_primary">About me</a>
+          <a href="#about" class="btn-primary min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold" data-i18n="hero_cta_primary">About me</a>
           <a href="#contact" class="btn-outline min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold" data-i18n="hero_cta_secondary">Get in touch</a>
         </div>
       </div>
@@ -169,8 +169,8 @@
               <span class="font-semibold" data-i18n="lang_kz">Kazakh</span>
               <span class="text-sm text-[#b8b2aa]" data-i18n="lang_native">Native</span>
             </div>
-            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="Kazakh proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
-              <div class="progress-fill h-full rounded-full" data-width="95%"></div>
+            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="Kazakh proficiency" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill h-full rounded-full" data-value="95"></div>
             </div>
           </li>
           <li class="reveal">
@@ -178,8 +178,8 @@
               <span class="font-semibold" data-i18n="lang_ru">Russian</span>
               <span class="text-sm text-[#b8b2aa]" data-i18n="lang_fluent">Fluent</span>
             </div>
-            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="Russian proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
-              <div class="progress-fill h-full rounded-full" data-width="95%"></div>
+            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="Russian proficiency" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill h-full rounded-full" data-value="95"></div>
             </div>
           </li>
           <li class="reveal">
@@ -187,8 +187,8 @@
               <span class="font-semibold" data-i18n="lang_en">English</span>
               <span class="text-sm text-[#b8b2aa]" data-i18n="lang_professional">Professional</span>
             </div>
-            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="English proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
-              <div class="progress-fill h-full rounded-full" data-width="85%"></div>
+            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="English proficiency" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill h-full rounded-full" data-value="85"></div>
             </div>
           </li>
           <li class="reveal">
@@ -196,8 +196,8 @@
               <span class="font-semibold" data-i18n="lang_de">German</span>
               <span class="text-sm text-[#b8b2aa]" data-i18n="lang_working">Working knowledge</span>
             </div>
-            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="German proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
-              <div class="progress-fill h-full rounded-full" data-width="60%"></div>
+            <div class="progress-track h-3 rounded-full overflow-hidden" role="progressbar" aria-label="German proficiency" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill h-full rounded-full" data-value="60"></div>
             </div>
           </li>
         </ul>
@@ -211,7 +211,7 @@
         <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="contact_title">Let's talk</h2>
         <p class="text-[#b8b2aa] mb-8" data-i18n="contact_text">Have a question, an idea, or an opportunity? Send me an email.</p>
         <a href="mailto:aldari.akerke05@gmail.com"
-           class="btn-primary min-h-[44px] inline-flex items-center justify-center px-8 py-4 rounded-full text-[#f2efea] font-semibold break-all"
+           class="btn-primary min-h-[44px] inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold break-all"
            aria-label="Send email to aldari.akerke05@gmail.com">
           aldari.akerke05@gmail.com
         </a>
@@ -222,6 +222,9 @@
   <footer class="py-8 text-center text-sm text-[#8a847c] border-t border-[#1f1f1f]">
     <p>© <span id="year"></span> Aldari Akerke Asylbekkyzy · <span data-i18n="footer_built">Built with HTML, Tailwind CSS and vanilla JS</span></p>
   </footer>
+
+  <!-- Fix 2: Error message region for accessibility -->
+  <div id="lang-error" role="status" aria-live="polite" class="sr-only"></div>
 
   <script src="js/main.js" defer></script>
 </body>

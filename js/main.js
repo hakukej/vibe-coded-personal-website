@@ -48,16 +48,30 @@ async function loadTranslations(lang) {
 /* ==========================================================
    APPLY LANGUAGE TO THE PAGE
    ========================================================== */
+let currentRequest = 0; // Fix 1: Race condition guard
+
 async function setLanguage(lang) {
   if (!SUPPORTED.includes(lang)) return;
+
+  const requestId = ++currentRequest;
 
   let dict;
   try {
     dict = await loadTranslations(lang);
   } catch (err) {
     console.error(err);
+    // Fix 2: Show accessible error message
+    const status = document.getElementById("lang-error");
+    if (status) status.textContent = "Could not load the selected language. Please try again.";
     return; // keep the current language if loading fails
   }
+
+  // Fix 1: Ignore stale responses
+  if (requestId !== currentRequest) return;
+
+  // Clear error message on success
+  const statusEl = document.getElementById("lang-error");
+  if (statusEl) statusEl.textContent = "";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -69,7 +83,7 @@ async function setLanguage(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const active = btn.dataset.lang === lang;
     btn.setAttribute("aria-pressed", active ? "true" : "false");
-    btn.classList.toggle("bg-sky-500", active);
+    btn.classList.toggle("bg-sky-500", active); // (Tailwind class fallback)
     btn.classList.toggle("text-slate-950", active);
     btn.classList.toggle("text-slate-300", !active);
   });
@@ -113,9 +127,14 @@ const revealObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-visible");
+      
+      // Fix 3: Single source of truth for progress values
       entry.target.querySelectorAll(".progress-fill").forEach((bar) => {
-        bar.style.width = bar.dataset.width;
+        const value = parseInt(bar.dataset.value, 10);
+        bar.style.width = `${value}%`;
+        bar.parentElement.setAttribute("aria-valuenow", String(value));
       });
+      
       revealObserver.unobserve(entry.target);
     });
   },

@@ -58,6 +58,12 @@ body {
 .blob {
   animation: float 14s ease-in-out infinite;
 }
+
+/* Fix 4: Modifier class for delayed animation */
+.blob--delayed {
+  animation-delay: -5s;
+}
+
 @keyframes float {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(20px, -30px) scale(1.06); }
