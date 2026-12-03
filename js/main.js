@@ -5,9 +5,8 @@ const SUPPORTED = ["kz", "ru", "en", "de"];
 const DEFAULT_LANG = "en";
 const STORAGE_KEY = "site-lang";
 
-// Button code -> JSON file name and HTML lang attribute
+// Button code -> JSON file name
 const LANG_FILES = { kz: "kk", ru: "ru", en: "en", de: "de" };
-const LANG_LOCALES = { kz: "kk", ru: "ru", en: "en", de: "de" };
 
 /* ==========================================================
    STORAGE HELPERS (guarded: storage may be blocked)
@@ -25,13 +24,12 @@ function saveLang(lang) {
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch (e) {
-    /* ignore: storage unavailable */
+    /* storage unavailable: ignore */
   }
 }
 
 /* ==========================================================
    TRANSLATIONS
-   Load the JSON file for a language and cache it.
    ========================================================== */
 const cache = {};
 
@@ -48,7 +46,8 @@ async function loadTranslations(lang) {
 /* ==========================================================
    APPLY LANGUAGE TO THE PAGE
    ========================================================== */
-let currentRequest = 0; // Fix 1: Race condition guard
+const statusEl = document.getElementById("lang-error");
+let currentRequest = 0; // ignore stale responses when clicking fast
 
 async function setLanguage(lang) {
   if (!SUPPORTED.includes(lang)) return;
@@ -60,32 +59,30 @@ async function setLanguage(lang) {
     dict = await loadTranslations(lang);
   } catch (err) {
     console.error(err);
-    // Fix 2: Show accessible error message
-    const status = document.getElementById("lang-error");
-    if (status) status.textContent = "Could not load the selected language. Please try again.";
-    return; // keep the current language if loading fails
+    if (statusEl) statusEl.textContent = "Could not load the selected language. Please try again.";
+    return;
   }
 
-  // Fix 1: Ignore stale responses
-  if (requestId !== currentRequest) return;
+  if (requestId !== currentRequest) return; // a newer click won
 
-  // Clear error message on success
-  const statusEl = document.getElementById("lang-error");
   if (statusEl) statusEl.textContent = "";
 
+  // Text content
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key] !== undefined) el.textContent = dict[key];
   });
 
-  document.documentElement.lang = LANG_LOCALES[lang];
+  // Attributes such as alt text
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+  });
+
+  document.documentElement.lang = LANG_FILES[lang];
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    const active = btn.dataset.lang === lang;
-    btn.setAttribute("aria-pressed", active ? "true" : "false");
-    btn.classList.toggle("bg-sky-500", active); // (Tailwind class fallback)
-    btn.classList.toggle("text-slate-950", active);
-    btn.classList.toggle("text-slate-300", !active);
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
   });
 
   saveLang(lang);
@@ -104,37 +101,53 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
 const menuToggle = document.getElementById("menu-toggle");
 const mobileMenu = document.getElementById("mobile-menu");
 
+function setMenuOpen(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  mobileMenu.classList.toggle("hidden", !open);
+}
+
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
-  mobileMenu.classList.toggle("hidden");
+  setMenuOpen(!isOpen);
 });
 
+// Close after choosing a link
 mobileMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
-    mobileMenu.classList.add("hidden");
-  });
+  link.addEventListener("click", () => setMenuOpen(false));
+});
+
+// Close with the Escape key
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
 });
 
 /* ==========================================================
-   SCROLL REVEAL + PROGRESS BARS
+   PROGRESS BARS
+   Single source of truth: data-value on .progress-fill
+   ========================================================== */
+document.querySelectorAll(".progress-fill").forEach((bar) => {
+  const value = parseInt(bar.dataset.value, 10);
+  bar.parentElement.setAttribute("aria-valuenow", String(value));
+});
+
+/* ==========================================================
+   SCROLL REVEAL
    ========================================================== */
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
+
       entry.target.classList.add("is-visible");
-      
-      // Fix 3: Single source of truth for progress values
+
       entry.target.querySelectorAll(".progress-fill").forEach((bar) => {
-        const value = parseInt(bar.dataset.value, 10);
-        bar.style.width = `${value}%`;
-        bar.parentElement.setAttribute("aria-valuenow", String(value));
+        bar.style.width = `${parseInt(bar.dataset.value, 10)}%`;
       });
-      
+
       revealObserver.unobserve(entry.target);
     });
   },

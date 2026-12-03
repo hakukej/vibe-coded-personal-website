@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0a0a0a" />
   <title>Akerke · Personal Website</title>
 
-  <!-- Favicon (PNG version) -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
@@ -38,10 +38,12 @@
         Akerke<span class="text-[#c2344f]">.</span>
       </a>
 
-      <ul class="hidden md:flex items-center gap-8 text-sm">
+      <ul class="hidden md:flex items-center gap-7 text-sm">
         <li><a href="#about" class="nav-link" data-i18n="nav_about">About</a></li>
         <li><a href="#achievements" class="nav-link" data-i18n="nav_achievements">Achievements</a></li>
         <li><a href="#languages" class="nav-link" data-i18n="nav_languages">Languages</a></li>
+        <li><a href="#favorites" class="nav-link" data-i18n="nav_favorites">Favorites</a></li>
+        <li><a href="#cat" class="nav-link" data-i18n="nav_cat">My cat</a></li>
         <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
       </ul>
 
@@ -72,6 +74,8 @@
       <li><a href="#about" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_about">About</a></li>
       <li><a href="#achievements" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_achievements">Achievements</a></li>
       <li><a href="#languages" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_languages">Languages</a></li>
+      <li><a href="#favorites" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_favorites">Favorites</a></li>
+      <li><a href="#cat" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_cat">My cat</a></li>
       <li><a href="#contact" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_contact">Contact</a></li>
     </ul>
   </header>
@@ -86,13 +90,13 @@
         <div class="blob blob--delayed absolute bottom-10 right-8 w-96 h-96 bg-[#6e0d25]/20 rounded-full blur-3xl"></div>
       </div>
 
-      <div class="max-w-4xl text-center reveal">
-        <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-5" data-i18n="hero_eyebrow">Information Systems · KBTU</p>
+      <div class="max-w-4xl w-full text-center reveal">
+        <p class="text-[#c2344f] font-medium tracking-widest uppercase text-xs sm:text-sm mb-5" data-i18n="hero_eyebrow">Information Systems · KBTU</p>
         <h1 id="hero-title" class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6">
           <span data-i18n="hero_title_1">Hi, I'm</span>
           <span class="gradient-text block" data-i18n="hero_title_2">Akerke</span>
         </h1>
-        <p class="text-lg sm:text-xl text-[#b8b2aa] max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero_subtitle">
+        <p class="text-base sm:text-xl text-[#b8b2aa] max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero_subtitle">
           I study Information Systems, think in chess strategies, and blend logic with creativity in code.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -103,38 +107,46 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="py-24 px-4 sm:px-6" aria-labelledby="about-title">
-      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <section id="about" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="about-title">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-12 items-center">
         <div class="reveal">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="about_eyebrow">About</p>
           <h2 id="about-title" class="text-3xl sm:text-4xl font-bold mb-6" data-i18n="about_title">Who I am</h2>
           <p class="text-[#b8b2aa] leading-relaxed mb-4" data-i18n="about_p1">
             I'm from Atyrau and study Information Systems at KBTU. I enjoy building things that are useful, clear, and well structured.
           </p>
-          <p class="text-[#b8b2aa] leading-relaxed" data-i18n="about_p2">
+          <p class="text-[#b8b2aa] leading-relaxed mb-6" data-i18n="about_p2">
             My strong mathematical background helps me break complex problems into clear, structured solutions, and I bring the same mindset to every project I work on.
           </p>
+
+          <h3 class="text-sm uppercase tracking-widest text-[#8a847c] mb-3" data-i18n="about_facts_title">Quick facts</h3>
+          <ul class="flex flex-wrap gap-2">
+            <li class="chip" data-i18n="about_fact_1">Speaks four languages</li>
+            <li class="chip" data-i18n="about_fact_2">Chess player, 3rd category</li>
+            <li class="chip" data-i18n="about_fact_3">Loves R&amp;B and trap music</li>
+            <li class="chip" data-i18n="about_fact_4">Lives with a grey Scottish Fold</li>
+          </ul>
         </div>
 
-        <dl class="reveal grid grid-cols-2 gap-4">
-          <div class="card p-6 rounded-2xl">
+        <dl class="reveal reveal-d1 grid grid-cols-2 gap-4">
+          <div class="card p-5 sm:p-6 rounded-2xl">
             <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_city_label">City</dt>
-            <dd class="text-xl font-semibold mt-1" data-i18n="about_card_city">Atyrau</dd>
+            <dd class="text-lg sm:text-xl font-semibold mt-1" data-i18n="about_card_city">Atyrau</dd>
           </div>
-          <div class="card p-6 rounded-2xl">
+          <div class="card p-5 sm:p-6 rounded-2xl">
             <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_uni_label">University</dt>
-            <dd class="text-xl font-semibold mt-1">KBTU</dd>
+            <dd class="text-lg sm:text-xl font-semibold mt-1">KBTU</dd>
           </div>
-          <div class="card col-span-2 p-6 rounded-2xl">
+          <div class="card col-span-2 p-5 sm:p-6 rounded-2xl">
             <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_major_label">Major</dt>
-            <dd class="text-xl font-semibold mt-1" data-i18n="about_card_major">Information Systems</dd>
+            <dd class="text-lg sm:text-xl font-semibold mt-1" data-i18n="about_card_major">Information Systems</dd>
           </div>
         </dl>
       </div>
     </section>
 
     <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="ach-title">
+    <section id="achievements" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="ach-title">
       <div class="max-w-5xl mx-auto">
         <div class="reveal text-center mb-14">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="ach_eyebrow">Achievements</p>
@@ -149,7 +161,7 @@
             <p class="text-[#b8b2aa] leading-relaxed" data-i18n="ach_chess_desc">Playing chess trains planning, pattern recognition, and patience under pressure.</p>
           </article>
 
-          <article class="card reveal p-8 rounded-3xl">
+          <article class="card reveal reveal-d1 p-8 rounded-3xl">
             <div class="text-4xl mb-4 text-[#c2344f]" aria-hidden="true">∑</div>
             <h3 class="text-2xl font-semibold mb-2" data-i18n="ach_math_title">Mathematics</h3>
             <p class="text-[#c2344f] font-medium mb-3" data-i18n="ach_math_rank">Strong analytical skills</p>
@@ -160,7 +172,7 @@
     </section>
 
     <!-- LANGUAGES -->
-    <section id="languages" class="py-24 px-4 sm:px-6" aria-labelledby="lang-title">
+    <section id="languages" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="lang-title">
       <div class="max-w-3xl mx-auto">
         <div class="reveal text-center mb-14">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="lang_eyebrow">Languages</p>
@@ -208,14 +220,92 @@
       </div>
     </section>
 
+    <!-- FAVORITES -->
+    <section id="favorites" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="fav-title">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="fav_eyebrow">Favorites</p>
+          <h2 id="fav-title" class="text-3xl sm:text-4xl font-bold" data-i18n="fav_title">What I listen to and watch</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="card reveal p-8 rounded-3xl" aria-labelledby="fav-artists-title">
+            <h3 id="fav-artists-title" class="text-xl font-semibold mb-5 text-[#c2344f]" data-i18n="fav_artists_title">Artists</h3>
+            <ul class="space-y-3 text-[#b8b2aa]">
+              <li data-i18n="fav_artist_1">The Weeknd</li>
+              <li data-i18n="fav_artist_2">Travis Scott</li>
+              <li data-i18n="fav_artist_3">Playboi Carti</li>
+              <li data-i18n="fav_artist_4">Metro Boomin</li>
+              <li data-i18n="fav_artist_5">Future</li>
+            </ul>
+          </article>
+
+          <article class="card reveal reveal-d1 p-8 rounded-3xl" aria-labelledby="fav-movies-title">
+            <h3 id="fav-movies-title" class="text-xl font-semibold mb-5 text-[#c2344f]" data-i18n="fav_movies_title">Movies</h3>
+            <ul class="space-y-3 text-[#b8b2aa]">
+              <li data-i18n="fav_movie_1">The Sixth Sense</li>
+              <li data-i18n="fav_movie_2">The Imitation Game</li>
+              <li data-i18n="fav_movie_3">The Road</li>
+              <li data-i18n="fav_movie_4">A Quiet Place</li>
+              <li data-i18n="fav_movie_5">The Hunger Games</li>
+            </ul>
+          </article>
+
+          <article class="card reveal reveal-d2 p-8 rounded-3xl" aria-labelledby="fav-songs-title">
+            <h3 id="fav-songs-title" class="text-xl font-semibold mb-5 text-[#c2344f]" data-i18n="fav_songs_title">Songs</h3>
+            <ul class="space-y-3 text-[#b8b2aa]">
+              <li data-i18n="fav_song_1">What You Need</li>
+              <li data-i18n="fav_song_2">I Know?</li>
+              <li data-i18n="fav_song_3">Tears In The Rain</li>
+              <li data-i18n="fav_song_4">Down With Me</li>
+              <li data-i18n="fav_song_5">Private Landing</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY CAT -->
+    <section id="cat" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="cat-title">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+
+        <figure class="reveal relative">
+          <div aria-hidden="true" class="absolute -inset-6 bg-[#800020]/20 blur-3xl rounded-full -z-10"></div>
+          <img src="images/cat.jpg"
+               alt="Grey Scottish Fold cat sitting on a laptop on a white chair"
+               data-i18n-alt="cat_alt"
+               width="640" height="640"
+               loading="lazy" decoding="async"
+               class="photo w-full h-auto rounded-3xl border border-[#2a2a2a] object-cover shadow-2xl shadow-black/60" />
+          <figcaption class="mt-4 text-sm text-[#8a847c] text-center" data-i18n="cat_caption">Supervising a project from his favourite chair.</figcaption>
+        </figure>
+
+        <div class="reveal reveal-d1">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="cat_eyebrow">My cat</p>
+          <h2 id="cat-title" class="text-3xl sm:text-4xl font-bold mb-6" data-i18n="cat_title">The boss of my workspace</h2>
+          <p class="text-[#b8b2aa] leading-relaxed mb-4" data-i18n="cat_p1">Meet my grey Scottish Fold, the most dignified creature in the house.</p>
+          <p class="text-[#b8b2aa] leading-relaxed mb-4" data-i18n="cat_p2">I love him for the small things.</p>
+          <p class="text-[#b8b2aa] leading-relaxed mb-8 italic" data-i18n="cat_p3">He proves that the best code reviews happen with a cat supervising from the keyboard.</p>
+
+          <h3 class="text-xl font-semibold mb-4 text-[#c2344f]" data-i18n="cat_traits_title">Why I love him</h3>
+          <ul class="space-y-3 text-[#b8b2aa]">
+            <li class="trait" data-i18n="cat_trait_1">Always there during long coding sessions</li>
+            <li class="trait" data-i18n="cat_trait_2">A master at finding the warmest spot</li>
+            <li class="trait" data-i18n="cat_trait_3">Calm before deadlines, very serious about dinner</li>
+            <li class="trait" data-i18n="cat_trait_4">A silent supporter of every late-night project</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
-    <section id="contact" class="py-24 px-4 sm:px-6 bg-[#111111] border-t border-[#1f1f1f]" aria-labelledby="contact-title">
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="contact-title">
       <div class="max-w-2xl mx-auto text-center reveal">
         <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="contact_eyebrow">Contact</p>
         <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="contact_title">Let's talk</h2>
         <p class="text-[#b8b2aa] mb-8" data-i18n="contact_text">Have a question, an idea, or an opportunity? Send me an email.</p>
         <a href="mailto:aldari.akerke05@gmail.com"
-           class="btn-primary min-h-[44px] inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold break-all"
+           class="btn-primary min-h-[44px] inline-flex items-center justify-center px-6 sm:px-8 py-4 rounded-full font-semibold break-all max-w-full"
            aria-label="Send email to aldari.akerke05@gmail.com">
           aldari.akerke05@gmail.com
         </a>
@@ -227,7 +317,7 @@
     <p>© <span id="year"></span> Aldari Akerke Asylbekkyzy · <span data-i18n="footer_built">Built with HTML, Tailwind CSS and vanilla JS</span></p>
   </footer>
 
-  <!-- Fix 2: Error message region for accessibility -->
+  <!-- Accessible status region for language loading errors -->
   <div id="lang-error" role="status" aria-live="polite" class="sr-only"></div>
 
   <script src="js/main.js" defer></script>
