@@ -108,8 +108,20 @@
 
     <!-- ABOUT -->
     <section id="about" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="about-title">
-      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-12 items-center">
-        <div class="reveal">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+
+        <figure class="reveal relative w-full max-w-sm mx-auto md:max-w-none">
+          <div aria-hidden="true" class="absolute -inset-4 bg-[#800020]/25 blur-3xl rounded-full -z-10"></div>
+          <img src="images/face.jpg"
+               alt="Standing in front of pink balloons, wearing a lime-green top and glasses"
+               data-i18n-alt="about_photo_alt"
+               width="960" height="1280"
+               loading="lazy" decoding="async"
+               class="photo w-full aspect-[3/4] object-cover object-top rounded-3xl border border-[#2a2a2a] shadow-2xl shadow-black/60" />
+          <figcaption class="mt-4 text-sm text-[#8a847c] text-center" data-i18n="about_photo_caption">Celebrating in style.</figcaption>
+        </figure>
+
+        <div class="reveal reveal-d1">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="about_eyebrow">About</p>
           <h2 id="about-title" class="text-3xl sm:text-4xl font-bold mb-6" data-i18n="about_title">Who I am</h2>
           <p class="text-[#b8b2aa] leading-relaxed mb-4" data-i18n="about_p1">
@@ -120,28 +132,28 @@
           </p>
 
           <h3 class="text-sm uppercase tracking-widest text-[#8a847c] mb-3" data-i18n="about_facts_title">Quick facts</h3>
-          <ul class="flex flex-wrap gap-2">
+          <ul class="flex flex-wrap gap-2 mb-8">
             <li class="chip" data-i18n="about_fact_1">Speaks four languages</li>
             <li class="chip" data-i18n="about_fact_2">Chess player, 3rd category</li>
             <li class="chip" data-i18n="about_fact_3">Loves R&amp;B and trap music</li>
             <li class="chip" data-i18n="about_fact_4">Lives with a grey Scottish Fold</li>
           </ul>
-        </div>
 
-        <dl class="reveal reveal-d1 grid grid-cols-2 gap-4">
-          <div class="card p-5 sm:p-6 rounded-2xl">
-            <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_city_label">City</dt>
-            <dd class="text-lg sm:text-xl font-semibold mt-1" data-i18n="about_card_city">Atyrau</dd>
-          </div>
-          <div class="card p-5 sm:p-6 rounded-2xl">
-            <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_uni_label">University</dt>
-            <dd class="text-lg sm:text-xl font-semibold mt-1">KBTU</dd>
-          </div>
-          <div class="card col-span-2 p-5 sm:p-6 rounded-2xl">
-            <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_major_label">Major</dt>
-            <dd class="text-lg sm:text-xl font-semibold mt-1" data-i18n="about_card_major">Information Systems</dd>
-          </div>
-        </dl>
+          <dl class="grid grid-cols-2 gap-4">
+            <div class="card p-5 rounded-2xl">
+              <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_city_label">City</dt>
+              <dd class="text-lg font-semibold mt-1" data-i18n="about_card_city">Atyrau</dd>
+            </div>
+            <div class="card p-5 rounded-2xl">
+              <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_uni_label">University</dt>
+              <dd class="text-lg font-semibold mt-1">KBTU</dd>
+            </div>
+            <div class="card col-span-2 p-5 rounded-2xl">
+              <dt class="text-sm text-[#b8b2aa]" data-i18n="about_card_major_label">Major</dt>
+              <dd class="text-lg font-semibold mt-1" data-i18n="about_card_major">Information Systems</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
