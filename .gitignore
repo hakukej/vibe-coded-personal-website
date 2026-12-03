@@ -1,0 +1,11 @@
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Папки с зависимостями (если появятся)
+node_modules/
+
+# Файлы с личными данными
+*.pdf
+*.docx
+personal-notes.txt
