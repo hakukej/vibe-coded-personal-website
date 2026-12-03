@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aldari Akerke Asylbekkyzy: Information Systems student at KBTU, chess player, multilingual." />
+  <meta name="description" content="Aldari Akerke Asylbekkyzy: Information Systems student at KBTU, coder, machine learning enthusiast, chess player, multilingual." />
   <meta name="theme-color" content="#0a0a0a" />
   <title>Akerke · Personal Website</title>
 
@@ -38,10 +38,11 @@
         Akerke<span class="text-[#c2344f]">.</span>
       </a>
 
-      <ul class="hidden md:flex items-center gap-7 text-sm">
+      <ul class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm">
         <li><a href="#about" class="nav-link" data-i18n="nav_about">About</a></li>
         <li><a href="#achievements" class="nav-link" data-i18n="nav_achievements">Achievements</a></li>
         <li><a href="#languages" class="nav-link" data-i18n="nav_languages">Languages</a></li>
+        <li><a href="#code" class="nav-link" data-i18n="nav_code">Code & ML</a></li>
         <li><a href="#favorites" class="nav-link" data-i18n="nav_favorites">Favorites</a></li>
         <li><a href="#cat" class="nav-link" data-i18n="nav_cat">My cat</a></li>
         <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
@@ -61,7 +62,7 @@
         </div>
 
         <button id="menu-toggle" type="button"
-                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#f2efea] hover:bg-[#1c1c1c]"
+                class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#f2efea] hover:bg-[#1c1c1c]"
                 aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -70,10 +71,11 @@
       </div>
     </nav>
 
-    <ul id="mobile-menu" class="md:hidden hidden border-t border-[#2a2a2a] bg-[#0a0a0a]/95 px-4 py-2">
+    <ul id="mobile-menu" class="lg:hidden hidden border-t border-[#2a2a2a] bg-[#0a0a0a]/95 px-4 py-2 max-h-[80vh] overflow-y-auto">
       <li><a href="#about" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_about">About</a></li>
       <li><a href="#achievements" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_achievements">Achievements</a></li>
       <li><a href="#languages" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_languages">Languages</a></li>
+      <li><a href="#code" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_code">Code & ML</a></li>
       <li><a href="#favorites" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_favorites">Favorites</a></li>
       <li><a href="#cat" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_cat">My cat</a></li>
       <li><a href="#contact" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_contact">Contact</a></li>
@@ -83,11 +85,12 @@
   <main id="main">
 
     <!-- HERO -->
-    <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-6"
+    <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-24 px-4 sm:px-6"
              aria-labelledby="hero-title">
       <div aria-hidden="true" class="absolute inset-0 -z-10">
         <div class="blob absolute top-24 left-8 w-72 h-72 bg-[#800020]/25 rounded-full blur-3xl"></div>
         <div class="blob blob--delayed absolute bottom-10 right-8 w-96 h-96 bg-[#6e0d25]/20 rounded-full blur-3xl"></div>
+        <div class="blob blob--slow absolute top-1/2 left-1/2 w-64 h-64 bg-[#c2344f]/10 rounded-full blur-3xl"></div>
       </div>
 
       <div class="max-w-4xl w-full text-center reveal">
@@ -103,6 +106,10 @@
           <a href="#about" class="btn-primary min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold" data-i18n="hero_cta_primary">About me</a>
           <a href="#contact" class="btn-outline min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold" data-i18n="hero_cta_secondary">Get in touch</a>
         </div>
+      </div>
+
+      <div aria-hidden="true" class="scroll-hint absolute bottom-6 left-1/2 -translate-x-1/2">
+        <span class="block w-px h-10 bg-gradient-to-b from-[#c2344f] to-transparent"></span>
       </div>
     </section>
 
@@ -232,8 +239,76 @@
       </div>
     </section>
 
+    <!-- CODE & ML -->
+    <section id="code" class="py-20 sm:py-24 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="code-title">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal text-center mb-10">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="code_eyebrow">Code &amp; ML</p>
+          <h2 id="code-title" class="text-3xl sm:text-4xl font-bold mb-5" data-i18n="code_title">Building with code and data</h2>
+          <p class="text-[#b8b2aa] max-w-2xl mx-auto leading-relaxed mb-3" data-i18n="code_p1">I like turning ideas into working software: clean code, clear structure, and tools that do the boring work for you.</p>
+          <p class="text-[#b8b2aa] max-w-2xl mx-auto leading-relaxed" data-i18n="code_p2">Machine learning fascinates me because it finds patterns in data that are hard to see by hand. I am learning how models are trained, evaluated, and why their results can mislead.</p>
+        </div>
+
+        <!-- Scrolling tech strip; the second copy is hidden from assistive tech -->
+        <div class="reveal reveal-d1 marquee mb-12" aria-label="Technologies I work with">
+          <div class="marquee-track">
+            <ul class="flex gap-3 pr-3 shrink-0">
+              <li class="tech">Python</li>
+              <li class="tech">JavaScript</li>
+              <li class="tech">HTML5</li>
+              <li class="tech">CSS3</li>
+              <li class="tech">Tailwind CSS</li>
+              <li class="tech">Git</li>
+              <li class="tech">SQL</li>
+              <li class="tech">NumPy</li>
+              <li class="tech">pandas</li>
+              <li class="tech">scikit-learn</li>
+              <li class="tech">Jupyter</li>
+            </ul>
+            <ul aria-hidden="true" class="flex gap-3 pr-3 shrink-0">
+              <li class="tech">Python</li>
+              <li class="tech">JavaScript</li>
+              <li class="tech">HTML5</li>
+              <li class="tech">CSS3</li>
+              <li class="tech">Tailwind CSS</li>
+              <li class="tech">Git</li>
+              <li class="tech">SQL</li>
+              <li class="tech">NumPy</li>
+              <li class="tech">pandas</li>
+              <li class="tech">scikit-learn</li>
+              <li class="tech">Jupyter</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="card reveal p-8 rounded-3xl">
+            <div class="text-3xl mb-4 text-[#c2344f]" aria-hidden="true">{ }</div>
+            <h3 class="text-2xl font-semibold mb-4" data-i18n="code_coding_title">Coding</h3>
+            <ul class="space-y-3 text-[#b8b2aa]">
+              <li class="trait" data-i18n="code_coding_1">Writing clean, modular, readable code</li>
+              <li class="trait" data-i18n="code_coding_2">Version control with Git and GitHub</li>
+              <li class="trait" data-i18n="code_coding_3">Building responsive, accessible web interfaces</li>
+              <li class="trait" data-i18n="code_coding_4">Debugging systematically and reading documentation</li>
+            </ul>
+          </article>
+
+          <article class="card reveal reveal-d1 p-8 rounded-3xl">
+            <div class="text-3xl mb-4 text-[#c2344f]" aria-hidden="true">◎</div>
+            <h3 class="text-2xl font-semibold mb-4" data-i18n="code_ml_title">Machine learning</h3>
+            <ul class="space-y-3 text-[#b8b2aa]">
+              <li class="trait" data-i18n="code_ml_1">Supervised learning and model evaluation</li>
+              <li class="trait" data-i18n="code_ml_2">Data cleaning and exploration with pandas</li>
+              <li class="trait" data-i18n="code_ml_3">Neural network basics and training intuition</li>
+              <li class="trait" data-i18n="code_ml_4">Checking models for overfitting and bias</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- FAVORITES -->
-    <section id="favorites" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="fav-title">
+    <section id="favorites" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="fav-title">
       <div class="max-w-6xl mx-auto">
         <div class="reveal text-center mb-14">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="fav_eyebrow">Favorites</p>
@@ -278,7 +353,7 @@
     </section>
 
     <!-- MY CAT -->
-    <section id="cat" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="cat-title">
+    <section id="cat" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="cat-title">
       <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center">
 
         <figure class="reveal relative">
