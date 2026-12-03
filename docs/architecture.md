@@ -1,5 +1,8 @@
-<p align="center">
-  <img src="images/admin-guest.png" alt="1. Use Case Diagram" width="250" />
-  <img src="images/Sequence.png" alt="2. Sequence Diagram: language switching" width="250" />
-  <img src="images/Component.png" alt="3. Component Diagram" width="250" />
-</p>
+### 1. Use Case Diagram
+![Use Case Diagram](images/admin-guest.png)
+
+### 2. Sequence Diagram
+![Sequence Diagram](images/Sequence.png)
+
+### 3. Component Diagram
+![Component Diagram](images/Component.png)
