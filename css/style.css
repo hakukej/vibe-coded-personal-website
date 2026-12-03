@@ -315,3 +315,37 @@ body {
     transform: none;
   }
 }
+/* ==========================================================
+   MOBILE FIX: keep the page inside the screen width
+   ========================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+main,
+section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* The marquee must never widen the page: it is clipped to its own box */
+.marquee {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  contain: paint;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.tech {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
