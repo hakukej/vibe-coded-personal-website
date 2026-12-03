@@ -2,7 +2,7 @@
 
 A bilingual-to-quadrilingual personal portfolio website built as a Software Engineering lab project at KBTU (Information Systems). The site presents my background, achievements, language skills, and contact details, and it lets visitors switch the interface between Kazakh, Russian, English, and German without reloading the page.
 
-**Live site:** http://www.24b031618.freedev.app/ & https://www.24b031618.freedev.app/
+**Live site:** https://24b031618.freedev.app/ & https://www.24b031618.freedev.app/
 
 ---
 
