@@ -2,7 +2,7 @@
 ![Use Case Diagram](images/admin-guest.png)
 
 ### 2. Sequence Diagram
-![Sequence Diagram](images/Sequence.png)
+![Sequence Diagram](images/Sequence.jpg)
 
 ### 3. Component Diagram
-![Component Diagram](images/Component.png)
+![Component Diagram](images/Component.jpg)
