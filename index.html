@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aldari Akerke Asylbekkyzy: Information Systems student at KBTU, chess player, multilingual." />
+  <title>Akerke · Personal Website</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Animated gradient behind the hero title */
+    .gradient-text {
+      background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399, #a78bfa);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 8s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Floating decorative blobs */
+    .blob {
+      animation: float 12s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -30px) scale(1.08); }
+    }
+
+    /* Progress bar fill, animated when visible */
+    .progress-fill {
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Keyboard focus visibility */
+    :focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Respect users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden">
+
+  <!-- Skip link for keyboard and screen reader users -->
+  <a href="#main"
+     class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-slate-900 focus:px-4 focus:py-2 focus:rounded"
+     data-i18n="skip_link">Skip to content</a>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-slate-950/70 border-b border-white/5">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="#top" class="font-bold text-lg tracking-tight" aria-label="Back to top">
+        Akerke<span class="text-sky-400">.</span>
+      </a>
+
+      <!-- Desktop menu -->
+      <ul class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <li><a href="#about" class="hover:text-white transition" data-i18n="nav_about">About</a></li>
+        <li><a href="#achievements" class="hover:text-white transition" data-i18n="nav_achievements">Achievements</a></li>
+        <li><a href="#languages" class="hover:text-white transition" data-i18n="nav_languages">Languages</a></li>
+        <li><a href="#contact" class="hover:text-white transition" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Language switcher -->
+        <div id="lang-switcher" role="group" aria-label="Choose language"
+             class="flex items-center bg-white/5 border border-white/10 rounded-full p-1 text-xs font-semibold">
+          <button type="button" data-lang="kz" aria-label="Қазақша" aria-pressed="false"
+                  class="lang-btn px-3 py-1.5 rounded-full transition">KZ</button>
+          <button type="button" data-lang="ru" aria-label="Русский" aria-pressed="false"
+                  class="lang-btn px-3 py-1.5 rounded-full transition">RU</button>
+          <button type="button" data-lang="en" aria-label="English" aria-pressed="false"
+                  class="lang-btn px-3 py-1.5 rounded-full transition">EN</button>
+          <button type="button" data-lang="de" aria-label="Deutsch" aria-pressed="false"
+                  class="lang-btn px-3 py-1.5 rounded-full transition">DE</button>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button id="menu-toggle" type="button"
+                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg hover:bg-white/10"
+                aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <ul id="mobile-menu" class="md:hidden hidden border-t border-white/5 bg-slate-950/95 px-4 py-2">
+      <li><a href="#about" class="block py-3 min-h-[44px] text-slate-200" data-i18n="nav_about">About</a></li>
+      <li><a href="#achievements" class="block py-3 min-h-[44px] text-slate-200" data-i18n="nav_achievements">Achievements</a></li>
+      <li><a href="#languages" class="block py-3 min-h-[44px] text-slate-200" data-i18n="nav_languages">Languages</a></li>
+      <li><a href="#contact" class="block py-3 min-h-[44px] text-slate-200" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-6"
+             aria-labelledby="hero-title">
+      <!-- Decorative background blobs (hidden from assistive tech) -->
+      <div aria-hidden="true" class="absolute inset-0 -z-10">
+        <div class="blob absolute top-20 left-10 w-72 h-72 bg-violet-600/30 rounded-full blur-3xl"></div>
+        <div class="blob absolute bottom-10 right-10 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl" style="animation-delay: -4s"></div>
+      </div>
+
+      <div class="max-w-4xl text-center reveal">
+        <p class="text-sky-400 font-medium mb-4" data-i18n="hero_eyebrow">Information Systems · KBTU</p>
+        <h1 id="hero-title" class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6">
+          <span data-i18n="hero_title_1">Hi, I'm</span>
+          <span class="gradient-text block" data-i18n="hero_title_2">Akerke</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10" data-i18n="hero_subtitle">
+          I study Information Systems, think in chess strategies, and blend logic with creativity in code.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#about" class="min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition shadow-lg shadow-sky-500/20" data-i18n="hero_cta_primary">About me</a>
+          <a href="#contact" class="min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/15 hover:bg-white/5 font-semibold transition" data-i18n="hero_cta_secondary">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="py-24 px-4 sm:px-6" aria-labelledby="about-title">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-sky-400 font-medium mb-2" data-i18n="about_eyebrow">About</p>
+          <h2 id="about-title" class="text-3xl sm:text-4xl font-bold mb-6" data-i18n="about_title">Who I am</h2>
+          <p class="text-slate-300 leading-relaxed mb-4" data-i18n="about_p1">
+            I'm from Atyrau and study Information Systems at KBTU. I enjoy building things that are useful, clear, and well structured.
+          </p>
+          <p class="text-slate-300 leading-relaxed" data-i18n="about_p2">
+            My strong mathematical background helps me break complex problems into clear, structured solutions, and I bring the same mindset to every project I work on.
+          </p>
+        </div>
+
+        <dl class="reveal grid grid-cols-2 gap-4">
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-sky-400/40 transition">
+            <dt class="text-sm text-slate-400" data-i18n="about_card_city_label">City</dt>
+            <dd class="text-xl font-semibold mt-1" data-i18n="about_card_city">Atyrau</dd>
+          </div>
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-sky-400/40 transition">
+            <dt class="text-sm text-slate-400" data-i18n="about_card_uni_label">University</dt>
+            <dd class="text-xl font-semibold mt-1">KBTU</dd>
+          </div>
+          <div class="col-span-2 p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-sky-400/40 transition">
+            <dt class="text-sm text-slate-400" data-i18n="about_card_major_label">Major</dt>
+            <dd class="text-xl font-semibold mt-1" data-i18n="about_card_major">Information Systems</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section id="achievements" class="py-24 px-4 sm:px-6 bg-white/[0.02]" aria-labelledby="ach-title">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-sky-400 font-medium mb-2" data-i18n="ach_eyebrow">Achievements</p>
+          <h2 id="ach-title" class="text-3xl sm:text-4xl font-bold" data-i18n="ach_title">Strategy and numbers</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="reveal group p-8 rounded-3xl bg-gradient-to-br from-violet-600/20 to-transparent border border-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="text-4xl mb-4" aria-hidden="true">♞</div>
+            <h3 class="text-2xl font-semibold mb-2" data-i18n="ach_chess_title">Chess</h3>
+            <p class="text-sky-300 font-medium mb-3" data-i18n="ach_chess_rank">3rd category</p>
+            <p class="text-slate-300 leading-relaxed" data-i18n="ach_chess_desc">Playing chess trains planning, pattern recognition, and patience under pressure.</p>
+          </article>
+
+          <article class="reveal group p-8 rounded-3xl bg-gradient-to-br from-sky-600/20 to-transparent border border-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="text-4xl mb-4" aria-hidden="true">∑</div>
+            <h3 class="text-2xl font-semibold mb-2" data-i18n="ach_math_title">Mathematics</h3>
+            <p class="text-sky-300 font-medium mb-3" data-i18n="ach_math_rank">Strong analytical skills</p>
+            <p class="text-slate-300 leading-relaxed" data-i18n="ach_math_desc">A solid mathematical foundation for modeling, algorithms, and data-driven thinking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LANGUAGES ============ -->
+    <section id="languages" class="py-24 px-4 sm:px-6" aria-labelledby="lang-title">
+      <div class="max-w-3xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-sky-400 font-medium mb-2" data-i18n="lang_eyebrow">Languages</p>
+          <h2 id="lang-title" class="text-3xl sm:text-4xl font-bold" data-i18n="lang_title">Four languages</h2>
+        </div>
+
+        <ul class="space-y-8">
+          <li class="reveal">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold" data-i18n="lang_kz">Kazakh</span>
+              <span class="text-sm text-slate-400" data-i18n="lang_native">Native</span>
+            </div>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-label="Kazakh proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
+              <div class="progress-fill h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400" data-width="95%"></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold" data-i18n="lang_ru">Russian</span>
+              <span class="text-sm text-slate-400" data-i18n="lang_fluent">Fluent</span>
+            </div>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-label="Russian proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
+              <div class="progress-fill h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400" data-width="95%"></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold" data-i18n="lang_en">English</span>
+              <span class="text-sm text-slate-400" data-i18n="lang_professional">Professional</span>
+            </div>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-label="English proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+              <div class="progress-fill h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400" data-width="85%"></div>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold" data-i18n="lang_de">German</span>
+              <span class="text-sm text-slate-400" data-i18n="lang_working">Working knowledge</span>
+            </div>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-label="German proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+              <div class="progress-fill h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400" data-width="60%"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-24 px-4 sm:px-6 bg-white/[0.02]" aria-labelledby="contact-title">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <p class="text-sky-400 font-medium mb-2" data-i18n="contact_eyebrow">Contact</p>
+        <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="contact_title">Let's talk</h2>
+        <p class="text-slate-300 mb-8" data-i18n="contact_text">Have a question, an idea, or an opportunity? Send me an email.</p>
+        <a href="mailto:aldari.akerke05@gmail.com"
+           class="min-h-[44px] inline-flex items-center justify-center px-8 py-4 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition shadow-lg shadow-sky-500/20 break-all"
+           aria-label="Send email to aldari.akerke05@gmail.com">
+          aldari.akerke05@gmail.com
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-sm text-slate-500 border-t border-white/5">
+    <p>© <span id="year"></span> Aldari Akerke Asylbekkyzy · <span data-i18n="footer_built">Built with HTML, Tailwind CSS and vanilla JS</span></p>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       TRANSLATIONS
+       Each key must exist in every language.
+       ========================================================== */
+    const translations = {
+      en: {
+        skip_link: "Skip to content",
+        nav_about: "About", nav_achievements: "Achievements", nav_languages: "Languages", nav_contact: "Contact",
+        hero_eyebrow: "Information Systems · KBTU",
+        hero_title_1: "Hi, I'm", hero_title_2: "Akerke",
+        hero_subtitle: "I study Information Systems, think in chess strategies, and blend logic with creativity in code.",
+        hero_cta_primary: "About me", hero_cta_secondary: "Get in touch",
+        about_eyebrow: "About", about_title: "Who I am",
+        about_p1: "I'm from Atyrau and study Information Systems at KBTU. I enjoy building things that are useful, clear, and well structured.",
+        about_p2: "My strong mathematical background helps me break complex problems into clear, structured solutions, and I bring the same mindset to every project I work on.",
+        about_card_city_label: "City", about_card_city: "Atyrau",
+        about_card_uni_label: "University",
+        about_card_major_label: "Major", about_card_major: "Information Systems",
+        ach_eyebrow: "Achievements", ach_title: "Strategy and numbers",
+        ach_chess_title: "Chess", ach_chess_rank: "3rd category",
+        ach_chess_desc: "Playing chess trains planning, pattern recognition, and patience under pressure.",
+        ach_math_title: "Mathematics", ach_math_rank: "Strong analytical skills",
+        ach_math_desc: "A solid mathematical foundation for modeling, algorithms, and data-driven thinking.",
+        lang_eyebrow: "Languages", lang_title: "Four languages",
+        lang_kz: "Kazakh", lang_ru: "Russian", lang_en: "English", lang_de: "German",
+        lang_native: "Native", lang_fluent: "Fluent", lang_professional: "Professional", lang_working: "Working knowledge",
+        contact_eyebrow: "Contact", contact_title: "Let's talk",
+        contact_text: "Have a question, an idea, or an opportunity? Send me an email.",
+        footer_built: "Built with HTML, Tailwind CSS and vanilla JS"
+      },
+      ru: {
+        skip_link: "Перейти к содержимому",
+        nav_about: "Обо мне", nav_achievements: "Достижения", nav_languages: "Языки", nav_contact: "Контакты",
+        hero_eyebrow: "Информационные системы · КБТУ",
+        hero_title_1: "Привет, я", hero_title_2: "Акерке",
+        hero_subtitle: "Изучаю информационные системы, выстраиваю стратегии в шахматах и соединяю логику с креативом в коде.",
+        hero_cta_primary: "Обо мне", hero_cta_secondary: "Связаться",
+        about_eyebrow: "Обо мне", about_title: "Кто я",
+        about_p1: "Я из Атырау и учусь на информационных системах в КБТУ. Мне нравится создавать полезные, понятные и хорошо структурированные вещи.",
+        about_p2: "Сильная математическая подготовка помогает мне разбивать сложные задачи на понятные и структурированные решения, и с таким же подходом я работаю над каждым проектом.",
+        about_card_city_label: "Город", about_card_city: "Атырау",
+        about_card_uni_label: "Университет",
+        about_card_major_label: "Специальность", about_card_major: "Информационные системы",
+        ach_eyebrow: "Достижения", ach_title: "Стратегия и числа",
+        ach_chess_title: "Шахматы", ach_chess_rank: "3 разряд",
+        ach_chess_desc: "Шахматы развивают планирование, распознавание паттернов и терпение под давлением.",
+        ach_math_title: "Математика", ach_math_rank: "Сильные аналитические навыки",
+        ach_math_desc: "Прочная математическая база для моделирования, алгоритмов и мышления, основанного на данных.",
+        lang_eyebrow: "Языки", lang_title: "Четыре языка",
+        lang_kz: "Казахский", lang_ru: "Русский", lang_en: "Английский", lang_de: "Немецкий",
+        lang_native: "Родной", lang_fluent: "Свободно", lang_professional: "Профессионально", lang_working: "Рабочий уровень",
+        contact_eyebrow: "Контакты", contact_title: "Давайте общаться",
+        contact_text: "Есть вопрос, идея или возможность? Напишите мне на почту.",
+        footer_built: "Сделано на HTML, Tailwind CSS и чистом JS"
+      },
+      kz: {
+        skip_link: "Мазмұнға өту",
+        nav_about: "Мен туралы", nav_achievements: "Жетістіктер", nav_languages: "Тілдер", nav_contact: "Байланыс",
+        hero_eyebrow: "Ақпараттық жүйелер · КБТУ",
+        hero_title_1: "Сәлем, мен", hero_title_2: "Әкерке",
+        hero_subtitle: "Ақпараттық жүйелерді оқимын, шахматта стратегия құрамын, ал кодта логика мен шығармашылықты біріктіремін.",
+        hero_cta_primary: "Мен туралы", hero_cta_secondary: "Хабарласу",
+        about_eyebrow: "Мен туралы", about_title: "Мен кіммін",
+        about_p1: "Мен Атырауданмын және КБТУ-да Ақпараттық жүйелер мамандығында оқимын. Пайдалы, түсінікті және жақсы құрылымдалған нәрселер жасағанды ұнатамын.",
+        about_p2: "Менің күшті математикалық дайындығым күрделі мәселелерді нақты, құрылымды шешімдерге бөлуге көмектеседі, және сол көзқарасты әр жобама қолданамын.",
+        about_card_city_label: "Қала", about_card_city: "Атырау",
+        about_card_uni_label: "Университет",
+        about_card_major_label: "Мамандық", about_card_major: "Ақпараттық жүйелер",
+        ach_eyebrow: "Жетістіктер", ach_title: "Стратегия және сандар",
+        ach_chess_title: "Шахмат", ach_chess_rank: "3-разряд",
+        ach_chess_desc: "Шахмат жоспарлауды, үлгіні тануды және қысым кезіндегі төзімділікті дамытады.",
+        ach_math_title: "Математика", ach_math_rank: "Күшті аналитикалық дағдылар",
+        ach_math_desc: "Модельдеу, алгоритмдер және деректерге негізделген ойлау үшін берік математикалық негіз.",
+        lang_eyebrow: "Тілдер", lang_title: "Төрт тіл",
+        lang_kz: "Қазақ тілі", lang_ru: "Орыс тілі", lang_en: "Ағылшын тілі", lang_de: "Неміс тілі",
+        lang_native: "Ана тілі", lang_fluent: "Еркін", lang_professional: "Кәсіби", lang_working: "Жұмыс деңгейі",
+        contact_eyebrow: "Байланыс", contact_title: "Сөйлесейік",
+        contact_text: "Сұрағыңыз, идеяңыз немесе мүмкіндігіңіз бар ма? Маған электрондық пошта арқылы жазыңыз.",
+        footer_built: "HTML, Tailwind CSS және таза JS көмегімен жасалған"
+      },
+      de: {
+        skip_link: "Zum Inhalt springen",
+        nav_about: "Über mich", nav_achievements: "Erfolge", nav_languages: "Sprachen", nav_contact: "Kontakt",
+        hero_eyebrow: "Informationssysteme · KBTU",
+        hero_title_1: "Hallo, ich bin", hero_title_2: "Akerke",
+        hero_subtitle: "Ich studiere Informationssysteme, denke in Schachstrategien und verbinde Logik mit Kreativität im Code.",
+        hero_cta_primary: "Über mich", hero_cta_secondary: "Kontakt aufnehmen",
+        about_eyebrow: "Über mich", about_title: "Wer ich bin",
+        about_p1: "Ich komme aus Atyrau und studiere Informationssysteme an der KBTU. Ich baue gerne Dinge, die nützlich, klar und gut strukturiert sind.",
+        about_p2: "Meine starke mathematische Grundlage hilft mir, komplexe Probleme in klare, strukturierte Lösungen zu zerlegen, und dieselbe Denkweise bringe ich in jedes Projekt ein.",
+        about_card_city_label: "Stadt", about_card_city: "Atyrau",
+        about_card_uni_label: "Universität",
+        about_card_major_label: "Studiengang", about_card_major: "Informationssysteme",
+        ach_eyebrow: "Erfolge", ach_title: "Strategie und Zahlen",
+        ach_chess_title: "Schach", ach_chess_rank: "3. Kategorie",
+        ach_chess_desc: "Schach trainiert Planung, Mustererkennung und Geduld unter Druck.",
+        ach_math_title: "Mathematik", ach_math_rank: "Starke analytische Fähigkeiten",
+        ach_math_desc: "Ein solides mathematisches Fundament für Modellierung, Algorithmen und datengetriebenes Denken.",
+        lang_eyebrow: "Sprachen", lang_title: "Vier Sprachen",
+        lang_kz: "Kasachisch", lang_ru: "Russisch", lang_en: "Englisch", lang_de: "Deutsch",
+        lang_native: "Muttersprache", lang_fluent: "Fließend", lang_professional: "Professionell", lang_working: "Arbeitskenntnisse",
+        contact_eyebrow: "Kontakt", contact_title: "Lass uns sprechen",
+        contact_text: "Hast du eine Frage, eine Idee oder eine Möglichkeit? Schreib mir eine E-Mail.",
+        footer_built: "Gebaut mit HTML, Tailwind CSS und Vanilla JS"
+      }
+    };
+
+    /* ==========================================================
+       LANGUAGE SWITCHER
+       ========================================================== */
+    const SUPPORTED = ["kz", "ru", "en", "de"];
+    const DEFAULT_LANG = "en";
+    const LANG_LOCALES = { kz: "kk", ru: "ru", en: "en", de: "de" };
+
+    function getSavedLang() {
+      try {
+        const saved = localStorage.getItem("site-lang");
+        return SUPPORTED.includes(saved) ? saved : null;
+      } catch (e) {
+        return null; // storage can be blocked (private mode, etc.)
+      }
+    }
+
+    function saveLang(lang) {
+      try { localStorage.setItem("site-lang", lang); } catch (e) { /* ignore */ }
+    }
+
+    function setLanguage(lang) {
+      if (!SUPPORTED.includes(lang)) return;
+      const dict = translations[lang];
+
+      // Replace text of every element with a data-i18n key
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      // Update document language and direction for assistive technology
+      document.documentElement.lang = LANG_LOCALES[lang];
+
+      // Update switcher button state
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("bg-sky-500", active);
+        btn.classList.toggle("text-slate-950", active);
+        btn.classList.toggle("text-slate-300", !active);
+      });
+
+      saveLang(lang);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    /* ==========================================================
+       MOBILE MENU
+       ========================================================== */
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Close the mobile menu after choosing a link
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+    /* ==========================================================
+       SCROLL ANIMATIONS
+       ========================================================== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          // Animate progress bars inside the revealed element
+          entry.target.querySelectorAll(".progress-fill").forEach((bar) => {
+            bar.style.width = bar.dataset.width;
+          });
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    /* ==========================================================
+       INIT
+       ========================================================== */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const initialLang = getSavedLang() || DEFAULT_LANG;
+    setLanguage(initialLang);
+  </script>
+</body>
+</html>
