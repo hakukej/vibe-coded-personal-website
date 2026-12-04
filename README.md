@@ -50,7 +50,7 @@ project/
 ├── images/
 │   ├── cat.jpg       
 │   ├── face.jpg
-├── locales/
+├── api/
 │   ├── contact.php       
 │   ├── test.php        
 ├── locales/
