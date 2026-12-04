@@ -51,37 +51,28 @@ if ($errors) {
     reply(422, ['ok' => false, 'error' => 'validation', 'fields' => $errors]);
 }
 
-// Remove line breaks from the name so it cannot inject extra lines
+// Remove line breaks from the name
 $name = str_replace(["\r", "\n"], ' ', $name);
 
-$config = require __DIR__ . '/config.php';
-$token  = $config['telegram_bot_token'] ?? '';
-$chatId = $config['telegram_chat_id'] ?? '';
-if ($token === '' || str_contains($token, 'PASTE')) {
-    reply(500, ['ok' => false, 'error' => 'not_configured']);
-}
+$cfg = require __DIR__ . '/config.php';
 
-// Plain text, no parse_mode: nothing in the message can break the formatting
-$text = "New message from the website\n\nName: {$name}\nEmail: {$email}\n\n{$message}";
-$text = mb_substr($text, 0, 4000);
+try {
+    $pdo = new PDO(
+        sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $cfg['db_host'], $cfg['db_port'], $cfg['db_name']),
+        $cfg['db_user'],
+        $cfg['db_pass'],
+        [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ]
+    );
 
-$ch = curl_init("https://api.telegram.org/bot{$token}/sendMessage");
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => [
-        'chat_id'                  => $chatId,
-        'text'                     => $text,
-        'disable_web_page_preview' => 'true',
-    ],
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT        => 10,
-]);
-$result = curl_exec($ch);
-$status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-if ($result === false || $status !== 200) {
-    reply(502, ['ok' => false, 'error' => 'telegram']);
+    $stmt = $pdo->prepare('INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)');
+    $stmt->execute([$name, $email, $message]);
+} catch (Throwable $e) {
+    // Details go to the server log, not to the visitor
+    error_log('contact.php: ' . $e->getMessage());
+    reply(500, ['ok' => false, 'error' => 'database']);
 }
 
 reply(200, ['ok' => true]);

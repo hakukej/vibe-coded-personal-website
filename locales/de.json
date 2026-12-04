@@ -156,6 +156,6 @@
   "aria_open_menu": "Menü öffnen",
   "aria_close_menu": "Menü schließen",
   "contact_text": "Hast du eine Frage, eine Idee oder eine Möglichkeit? Schreib unten eine Nachricht.",
-  "form_consent": "Ich stimme zu, dass mein Name, meine E-Mail und meine Nachricht über einen Telegram-Bot an den Betreiber der Website gesendet werden, damit er antworten kann. Diese Website speichert sonst nichts.",
-  "privacy_statement": "Datenschutzerklärung: Diese Website ist ein statisches persönliches Portfolio. Sie verwendet keine Cookies, keine Analyse- und keine Tracking-Skripte. Die gewählte Sprache wird nur im lokalen Speicher deines Browsers abgelegt. Das Kontaktformular sendet Name, E-Mail und Nachricht erst beim Klick auf „Nachricht senden“ über einen Telegram-Bot an den Betreiber. Hosting kann technische Anfragedaten wie die IP-Adresse protokollieren."
+  "form_consent": "Ich stimme zu, dass mein Name, meine E-Mail und meine Nachricht in einer Datenbank gespeichert werden, damit der Betreiber der Website antworten kann. Diese Website speichert sonst nichts.",
+  "privacy_statement": "Datenschutzerklärung: Diese Website ist ein statisches persönliches Portfolio. Sie verwendet keine Cookies, keine Analyse- und keine Tracking-Skripte. Die gewählte Sprache wird nur im lokalen Speicher deines Browsers abgelegt. Das Kontaktformular speichert Name, E-Mail und Nachricht erst beim Klick auf „Nachricht senden“ in einer Datenbank. Nur der Betreiber sieht die Nachrichten, auf Wunsch werden sie gelöscht. Hosting kann technische Anfragedaten wie die IP-Adresse protokollieren."
 }

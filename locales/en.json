@@ -158,6 +158,6 @@
   "aria_open_menu": "Open menu",
   "aria_close_menu": "Close menu",
   "contact_text": "Have a question, an idea, or an opportunity? Write a message below.",
-  "form_consent": "I agree that my name, email and message are sent to a Telegram bot so that the site owner can reply. Nothing else is stored by this website.",
-  "privacy_statement": "Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form sends your name, email and message to the site owner via a Telegram bot only when you press Send. The hosting provider may log standard technical request data, such as your IP address."
+  "form_consent": "I agree that my name, email and message are saved in a database so that the site owner can reply. Nothing else is stored by this website.",
+  "privacy_statement": "Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form saves your name, email and message in a database only when you press Send. Your messages are visible only to the site owner and are deleted on request. The hosting provider may log standard technical request data, such as your IP address."
 }

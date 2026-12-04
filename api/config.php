@@ -1,6 +1,9 @@
 <?php
-// Secrets for the contact form. Keep this file out of any JS or HTML.
+// Database credentials. Keep this file on the server only.
 return [
-    'telegram_bot_token' => '9103166285:AAEpwrwRrGkVmBL0clojc0HGax7CloELw4A',
-    'telegram_chat_id'   => '5834483644',
+    'db_host' => 'sql304.infinityfree.com',
+    'db_port' => 3306,
+    'db_name' => 'if0_43603115_contact',
+    'db_user' => 'if0_43603115',
+    'db_pass' => 'PASTE_NEW_PASSWORD_HERE',
 ];
