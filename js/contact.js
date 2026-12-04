@@ -1,8 +1,8 @@
 /* ==========================================================
    CONTACT FORM
    - Client-side validation with translated messages
-   - Honeypot anti-spam field (_gotcha, used by Formspree too)
-   - Sends to Formspree with fetch, no page reload
+   - Honeypot anti-spam field (_gotcha)
+   - Sends to api/contact.php with fetch, no page reload
    ========================================================== */
 (function () {
   const form = document.getElementById("contact-form");
@@ -26,7 +26,6 @@
     return messageCache[lang];
   }
 
-  // Each rule: which field, which error element, the test and the message key
   const rules = [
     {
       input: document.getElementById("cf-name"),
@@ -60,7 +59,6 @@
     statusEl.classList.add(tone === "error" ? "text-[#c2344f]" : tone === "ok" ? "text-[#f2efea]" : "text-[#b8b2aa]");
   }
 
-  // Check one rule and show or hide its message
   function checkRule(rule, messages) {
     const ok = rule.test(rule.input);
     rule.input.setAttribute("aria-invalid", String(!ok));
@@ -69,7 +67,6 @@
     return ok;
   }
 
-  // Re-check a field as the user fixes it, so the message disappears
   rules.forEach((rule) => {
     const eventName = rule.input.type === "checkbox" ? "change" : "input";
     rule.input.addEventListener(eventName, async () => {
@@ -83,7 +80,6 @@
     event.preventDefault();
     const messages = await loadMessages();
 
-    // Validate every field
     let firstInvalid = null;
     rules.forEach((rule) => {
       const ok = checkRule(rule, messages);
@@ -101,7 +97,9 @@
       return;
     }
 
-    // The form is not connected to Formspree yet
+    submitBtn.disabled = true;
+    setStatus(messages.form_sending || "", "info");
+
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -112,30 +110,6 @@
       if (!response.ok || !data.ok) {
         throw new Error(data.error || `HTTP ${response.status}`);
       }
-
-      form.reset();
-      rules.forEach((rule) => {
-        rule.input.setAttribute("aria-invalid", "false");
-        rule.error.classList.add("hidden");
-      });
-      setStatus(messages.form_success || "", "ok");
-    } catch (err) {
-      console.error(err);
-      setStatus(messages.form_error || "", "error");
-    } finally {
-      submitBtn.disabled = false;
-    }
-
-    submitBtn.disabled = true;
-    setStatus(messages.form_sending || "", "info");
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
       form.reset();
       rules.forEach((rule) => {

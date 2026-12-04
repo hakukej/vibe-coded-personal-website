@@ -70,9 +70,8 @@ try {
     $stmt = $pdo->prepare('INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)');
     $stmt->execute([$name, $email, $message]);
 } catch (Throwable $e) {
-    // Details go to the server log, not to the visitor
     error_log('contact.php: ' . $e->getMessage());
-    reply(500, ['ok' => false, 'error' => 'database']);
+    reply(500, ['ok' => false, 'error' => 'database', 'debug' => $e->getMessage()]);
 }
 
 reply(200, ['ok' => true]);

@@ -49,7 +49,10 @@ project/
 |   └── contact.js
 ├── images/
 │   ├── cat.jpg       
-│   ├── face.jpg          
+│   ├── face.jpg
+├── locales/
+│   ├── contact.php       
+│   ├── test.php        
 ├── locales/
 │   ├── en.json         # English translations
 │   ├── ru.json         # Russian translations
