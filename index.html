@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0a0a0a" />
   <title>Akerke · Personal Website</title>
 
-  <!-- Favicon -->
+  <!-- Favicon: add your own favicon.png, or delete these two lines -->
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
@@ -39,13 +39,23 @@
       </a>
 
       <ul class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm">
-        <li><a href="#about" class="nav-link" data-i18n="nav_about">About</a></li>
-        <li><a href="#achievements" class="nav-link" data-i18n="nav_achievements">Achievements</a></li>
+        <li><a href="#education" class="nav-link" data-i18n="nav_education">Education</a></li>
+        <li><a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Portfolio</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a></li>
         <li><a href="#languages" class="nav-link" data-i18n="nav_languages">Languages</a></li>
-        <li><a href="#code" class="nav-link" data-i18n="nav_code">Code & ML</a></li>
-        <li><a href="#favorites" class="nav-link" data-i18n="nav_favorites">Favorites</a></li>
-        <li><a href="#cat" class="nav-link" data-i18n="nav_cat">My cat</a></li>
         <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+        <li>
+          <details class="relative">
+            <summary class="nav-link cursor-pointer list-none select-none" data-i18n="nav_more">More</summary>
+            <ul class="absolute right-0 mt-4 w-56 rounded-2xl border border-[#2a2a2a] bg-[#141414] p-2 shadow-2xl shadow-black/60 space-y-1">
+              <li><a href="#achievements" class="block rounded-lg px-3 py-2 text-[#b8b2aa] hover:bg-[#1c1c1c] hover:text-[#f2efea]" data-i18n="nav_achievements">Achievements</a></li>
+              <li><a href="#code" class="block rounded-lg px-3 py-2 text-[#b8b2aa] hover:bg-[#1c1c1c] hover:text-[#f2efea]" data-i18n="nav_code">Code &amp; ML</a></li>
+              <li><a href="#favorites" class="block rounded-lg px-3 py-2 text-[#b8b2aa] hover:bg-[#1c1c1c] hover:text-[#f2efea]" data-i18n="nav_favorites">Favorites</a></li>
+              <li><a href="#cat" class="block rounded-lg px-3 py-2 text-[#b8b2aa] hover:bg-[#1c1c1c] hover:text-[#f2efea]" data-i18n="nav_cat">My cat</a></li>
+              <li><a href="#future" class="block rounded-lg px-3 py-2 text-[#b8b2aa] hover:bg-[#1c1c1c] hover:text-[#f2efea]" data-i18n="nav_future">Future plans</a></li>
+            </ul>
+          </details>
+        </li>
       </ul>
 
       <div class="flex items-center gap-3">
@@ -72,12 +82,15 @@
     </nav>
 
     <ul id="mobile-menu" class="lg:hidden hidden border-t border-[#2a2a2a] bg-[#0a0a0a]/95 px-4 py-2 max-h-[80vh] overflow-y-auto">
-      <li><a href="#about" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_about">About</a></li>
+      <li><a href="#education" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_education">Education</a></li>
+      <li><a href="#portfolio" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_portfolio">Portfolio</a></li>
       <li><a href="#achievements" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_achievements">Achievements</a></li>
       <li><a href="#languages" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_languages">Languages</a></li>
-      <li><a href="#code" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_code">Code & ML</a></li>
+      <li><a href="#code" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_code">Code &amp; ML</a></li>
+      <li><a href="#projects" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_projects">Projects</a></li>
       <li><a href="#favorites" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_favorites">Favorites</a></li>
       <li><a href="#cat" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_cat">My cat</a></li>
+      <li><a href="#future" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_future">Future plans</a></li>
       <li><a href="#contact" class="block py-3 min-h-[44px] text-[#f2efea] hover:text-[#c2344f]" data-i18n="nav_contact">Contact</a></li>
     </ul>
   </header>
@@ -164,8 +177,28 @@
       </div>
     </section>
 
+    <!-- EDUCATION -->
+    <section id="education" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="edu-title">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="edu_eyebrow">Education</p>
+          <h2 id="edu-title" class="text-3xl sm:text-4xl font-bold" data-i18n="edu_title">Where I learned the basics</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="card reveal p-8 rounded-3xl">
+            <h3 class="text-xl font-semibold mb-3 text-[#c2344f]" data-i18n="edu_nis_title">Nazarbayev Intellectual School (NIS)</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="edu_p1">I graduated from the Nazarbayev Intellectual School (NIS), where I built a strong foundation in mathematics and computer science.</p>
+          </article>
+          <article class="card reveal reveal-d1 p-8 rounded-3xl">
+            <h3 class="text-xl font-semibold mb-3 text-[#c2344f]" data-i18n="edu_kbtu_title">Kazakh-British Technical University (KBTU)</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="edu_p2">Now I study Information Systems at KBTU.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="ach-title">
+    <section id="achievements" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="ach-title">
       <div class="max-w-5xl mx-auto">
         <div class="reveal text-center mb-14">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="ach_eyebrow">Achievements</p>
@@ -190,8 +223,60 @@
       </div>
     </section>
 
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="port-title">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="port_eyebrow">Academic portfolio</p>
+          <h2 id="port-title" class="text-3xl sm:text-4xl font-bold" data-i18n="port_title">Subjects I focus on</h2>
+        </div>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <li class="card reveal p-6 rounded-2xl">
+            <h3 class="text-lg font-semibold mb-2 text-[#c2344f]" data-i18n="port_se_title">Software Engineering</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="port_se_desc">Requirements, UML, Agile, vibe-coding</p>
+          </li>
+          <li class="card reveal reveal-d1 p-6 rounded-2xl">
+            <h3 class="text-lg font-semibold mb-2 text-[#c2344f]" data-i18n="port_cs_title">Cybersecurity</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="port_cs_desc">Threat modeling, secure auth, XSS protection</p>
+          </li>
+          <li class="card reveal reveal-d2 p-6 rounded-2xl">
+            <h3 class="text-lg font-semibold mb-2 text-[#c2344f]" data-i18n="port_dsa_title">Data Structures &amp; Algorithms</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="port_dsa_desc">Complexity, sorting, searching</p>
+          </li>
+          <li class="card reveal p-6 rounded-2xl">
+            <h3 class="text-lg font-semibold mb-2 text-[#c2344f]" data-i18n="port_db_title">Database Systems</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="port_db_desc">SQL, relational design</p>
+          </li>
+          <li class="card reveal reveal-d1 p-6 rounded-2xl">
+            <h3 class="text-lg font-semibold mb-2 text-[#c2344f]" data-i18n="port_web_title">Web Development</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="port_web_desc">HTML, CSS, Tailwind, JS</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXTRACURRICULAR -->
+    <section id="activities" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="act-title">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="act_eyebrow">Extracurricular</p>
+          <h2 id="act-title" class="text-3xl sm:text-4xl font-bold" data-i18n="act_title">Beyond the classroom</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="card reveal p-8 rounded-3xl">
+            <h3 class="text-xl font-semibold mb-3 text-[#c2344f]" data-i18n="act_chess_title">Chess (3rd category)</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="act_chess_desc">Developing strategic thinking.</p>
+          </article>
+          <article class="card reveal reveal-d1 p-8 rounded-3xl">
+            <h3 class="text-xl font-semibold mb-3 text-[#c2344f]" data-i18n="act_lang_title">Multilingual communication</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="act_lang_desc">Practice in Kazakh, Russian, English and German.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- LANGUAGES -->
-    <section id="languages" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="lang-title">
+    <section id="languages" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="lang-title">
       <div class="max-w-3xl mx-auto">
         <div class="reveal text-center mb-14">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="lang_eyebrow">Languages</p>
@@ -240,8 +325,8 @@
     </section>
 
     <!-- CODE & ML -->
-    <section id="code" class="py-20 sm:py-24 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="code-title">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="code" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="code-title">
+      <div class="max-w-6xl mx-auto">
         <div class="reveal text-center mb-10">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="code_eyebrow">Code &amp; ML</p>
           <h2 id="code-title" class="text-3xl sm:text-4xl font-bold mb-5" data-i18n="code_title">Building with code and data</h2>
@@ -250,33 +335,33 @@
         </div>
 
         <!-- Scrolling tech strip; the second copy is hidden from assistive tech -->
-        <div class="reveal reveal-d1 marquee relative w-full max-w-full overflow-hidden mb-12" role="region" aria-label="Technologies I work with">
-          <div class="marquee-track flex w-max">
+        <div class="reveal reveal-d1 marquee mb-12" role="region" aria-label="Technologies I work with">
+          <div class="marquee-track">
             <ul class="flex gap-3 pr-3 shrink-0">
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Python</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">JavaScript</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">HTML5</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">CSS3</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Tailwind CSS</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Git</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">SQL</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">NumPy</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">pandas</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">scikit-learn</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Jupyter</li>
+              <li class="tech">Python</li>
+              <li class="tech">JavaScript</li>
+              <li class="tech">HTML5</li>
+              <li class="tech">CSS3</li>
+              <li class="tech">Tailwind CSS</li>
+              <li class="tech">Git</li>
+              <li class="tech">SQL</li>
+              <li class="tech">NumPy</li>
+              <li class="tech">pandas</li>
+              <li class="tech">scikit-learn</li>
+              <li class="tech">Jupyter</li>
             </ul>
             <ul aria-hidden="true" class="flex gap-3 pr-3 shrink-0">
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Python</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">JavaScript</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">HTML5</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">CSS3</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Tailwind CSS</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Git</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">SQL</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">NumPy</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">pandas</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">scikit-learn</li>
-              <li class="tech whitespace-nowrap rounded-xl border border-[#2a2a2a] bg-[#141414] px-4 py-2 text-sm text-[#f2efea] transition hover:border-[#c2344f] hover:text-[#c2344f]">Jupyter</li>
+              <li class="tech">Python</li>
+              <li class="tech">JavaScript</li>
+              <li class="tech">HTML5</li>
+              <li class="tech">CSS3</li>
+              <li class="tech">Tailwind CSS</li>
+              <li class="tech">Git</li>
+              <li class="tech">SQL</li>
+              <li class="tech">NumPy</li>
+              <li class="tech">pandas</li>
+              <li class="tech">scikit-learn</li>
+              <li class="tech">Jupyter</li>
             </ul>
           </div>
         </div>
@@ -302,6 +387,30 @@
               <li class="trait" data-i18n="code_ml_3">Neural network basics and training intuition</li>
               <li class="trait" data-i18n="code_ml_4">Checking models for overfitting and bias</li>
             </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-y border-[#1f1f1f]" aria-labelledby="proj-title">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="proj_eyebrow">Projects</p>
+          <h2 id="proj-title" class="text-3xl sm:text-4xl font-bold" data-i18n="proj_title">Things I built</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="card reveal p-8 rounded-3xl flex flex-col">
+            <h3 class="text-xl font-semibold mb-3" data-i18n="proj_1_title">Smart Campus Checker</h3>
+            <p class="text-[#b8b2aa] leading-relaxed mb-6" data-i18n="proj_1_desc">Source code on GitHub.</p>
+            <a href="https://github.com/hakukej/Smart-campus-checker" target="_blank" rel="noopener noreferrer"
+               class="btn-outline mt-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold self-start" data-i18n="proj_link">View on GitHub</a>
+          </article>
+          <article class="card reveal reveal-d1 p-8 rounded-3xl flex flex-col">
+            <h3 class="text-xl font-semibold mb-3" data-i18n="proj_2_title">Spotify Analysis</h3>
+            <p class="text-[#b8b2aa] leading-relaxed mb-6" data-i18n="proj_2_desc">Source code on GitHub.</p>
+            <a href="https://github.com/hakukej/Spotify-analysis" target="_blank" rel="noopener noreferrer"
+               class="btn-outline mt-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold self-start" data-i18n="proj_link">View on GitHub</a>
           </article>
         </div>
       </div>
@@ -385,28 +494,105 @@
       </div>
     </section>
 
+    <!-- FUTURE PLANS -->
+    <section id="future" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="future-title">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="future_eyebrow">Future plans</p>
+          <h2 id="future-title" class="text-3xl sm:text-4xl font-bold" data-i18n="future_title">Where I am heading</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="card reveal p-8 rounded-3xl">
+            <h3 class="text-xl font-semibold mb-3 text-[#c2344f]" data-i18n="future_study_title">Study</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="future_study_desc">Master's in Cybersecurity or Software Engineering.</p>
+          </article>
+          <article class="card reveal reveal-d1 p-8 rounded-3xl">
+            <h3 class="text-xl font-semibold mb-3 text-[#c2344f]" data-i18n="future_career_title">Career</h3>
+            <p class="text-[#b8b2aa] leading-relaxed" data-i18n="future_career_desc">Software Engineer or Data Analyst.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
-    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6" aria-labelledby="contact-title">
-      <div class="max-w-2xl mx-auto text-center reveal">
-        <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="contact_eyebrow">Contact</p>
-        <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="contact_title">Let's talk</h2>
-        <p class="text-[#b8b2aa] mb-8" data-i18n="contact_text">Have a question, an idea, or an opportunity? Send me an email.</p>
-        <a href="mailto:aldari.akerke05@gmail.com"
-           class="btn-primary min-h-[44px] inline-flex items-center justify-center px-6 sm:px-8 py-4 rounded-full font-semibold break-all max-w-full"
-           aria-label="Send email to aldari.akerke05@gmail.com">
-          aldari.akerke05@gmail.com
-        </a>
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#111111] border-t border-[#1f1f1f]" aria-labelledby="contact-title">
+      <div class="max-w-2xl mx-auto">
+        <div class="reveal text-center mb-10">
+          <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="contact_eyebrow">Contact</p>
+          <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="contact_title">Let's talk</h2>
+          <p class="text-[#b8b2aa]" data-i18n="contact_text">Have a question, an idea, or an opportunity? Send me an email.</p>
+        </div>
+
+        <form id="contact-form" class="reveal card rounded-3xl p-6 sm:p-8 space-y-6"
+              action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+          <!-- Hidden fields for Formspree -->
+          <input type="hidden" name="_subject" value="New message from personal website" />
+          <!-- Honeypot: humans leave it empty, bots fill it in -->
+          <div class="hidden" aria-hidden="true">
+            <label for="cf-gotcha" data-i18n="form_hp_label">Leave this field empty</label>
+            <input id="cf-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="cf-name" class="block text-sm mb-2 text-[#b8b2aa]" data-i18n="form_name_label">Your name</label>
+            <input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name"
+                   aria-describedby="cf-name-err" aria-invalid="false"
+                   class="w-full min-h-[44px] rounded-xl bg-[#0a0a0a] border border-[#2a2a2a] px-4 py-3 text-[#f2efea] focus:outline-none focus:border-[#c2344f]" />
+            <p id="cf-name-err" class="mt-2 text-sm text-[#c2344f] hidden" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="cf-email" class="block text-sm mb-2 text-[#b8b2aa]" data-i18n="form_email_label">Your email</label>
+            <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email"
+                   aria-describedby="cf-email-err" aria-invalid="false"
+                   class="w-full min-h-[44px] rounded-xl bg-[#0a0a0a] border border-[#2a2a2a] px-4 py-3 text-[#f2efea] focus:outline-none focus:border-[#c2344f]" />
+            <p id="cf-email-err" class="mt-2 text-sm text-[#c2344f] hidden" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="cf-message" class="block text-sm mb-2 text-[#b8b2aa]" data-i18n="form_message_label">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required maxlength="2000"
+                      aria-describedby="cf-message-err" aria-invalid="false"
+                      class="w-full rounded-xl bg-[#0a0a0a] border border-[#2a2a2a] px-4 py-3 text-[#f2efea] focus:outline-none focus:border-[#c2344f]"></textarea>
+            <p id="cf-message-err" class="mt-2 text-sm text-[#c2344f] hidden" role="alert"></p>
+          </div>
+
+          <div>
+            <label class="flex items-start gap-3 text-sm text-[#b8b2aa] cursor-pointer">
+              <input id="cf-consent" name="consent" type="checkbox" required
+                     aria-describedby="cf-consent-err" aria-invalid="false"
+                     class="mt-1 h-5 w-5 accent-[#800020]" />
+              <span data-i18n="form_consent">I agree that my message is sent to Formspree so that I can reply. Nothing else is stored by this website.</span>
+            </label>
+            <p id="cf-consent-err" class="mt-2 text-sm text-[#c2344f] hidden" role="alert"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <button id="cf-submit" type="submit"
+                    class="btn-primary min-h-[44px] inline-flex items-center justify-center px-8 py-3 rounded-full font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
+                    data-i18n="form_submit">Send message</button>
+            <p id="cf-status" role="status" aria-live="polite" class="text-sm min-h-[1.5rem] text-[#b8b2aa]"></p>
+          </div>
+        </form>
+
+        <p class="reveal mt-8 text-center text-sm text-[#8a847c]">
+          <a href="mailto:aldari.akerke05@gmail.com" class="underline underline-offset-4 hover:text-[#c2344f]"
+             aria-label="Send email to aldari.akerke05@gmail.com">aldari.akerke05@gmail.com</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer class="py-8 text-center text-sm text-[#8a847c] border-t border-[#1f1f1f]">
+  <footer class="py-10 px-4 text-center text-sm text-[#8a847c] border-t border-[#1f1f1f]">
     <p>© <span id="year"></span> Aldari Akerke Asylbekkyzy · <span data-i18n="footer_built">Built with HTML, Tailwind CSS and vanilla JS</span></p>
+    <p class="mt-4 max-w-2xl mx-auto text-xs leading-relaxed" data-i18n="privacy_statement">Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form sends your name, email and message to Formspree only when you press Send. The hosting provider and the Tailwind CDN may log standard technical request data, such as your IP address.</p>
   </footer>
 
   <!-- Accessible status region for language loading errors -->
   <div id="lang-error" role="status" aria-live="polite" class="sr-only"></div>
 
   <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </body>
 </html>
