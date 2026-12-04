@@ -46,6 +46,7 @@ project/
 │   └── style.css       # Design tokens, animations, component styles
 ├── js/
 │   └── main.js
+|   └── contact.js
 ├── images/
 │   ├── cat.jpg       
 │   ├── face.jpg          
