@@ -45,7 +45,10 @@ project/
 ├── css/
 │   └── style.css       # Design tokens, animations, component styles
 ├── js/
-│   └── main.js         # Language switching, mobile menu, scroll reveal
+│   └── main.js
+├── images/
+│   ├── cat.jpg       
+│   ├── face.jpg          
 ├── locales/
 │   ├── en.json         # English translations
 │   ├── ru.json         # Russian translations
