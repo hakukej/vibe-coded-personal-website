@@ -137,11 +137,9 @@
   "future_career_desc": "Software Engineer or Data Analyst.",
   "contact_eyebrow": "Contact",
   "contact_title": "Let's talk",
-  "contact_text": "Have a question, an idea, or an opportunity? Send me an email.",
   "form_name_label": "Your name",
   "form_email_label": "Your email",
   "form_message_label": "Message",
-  "form_consent": "I agree that my message is sent to Formspree so that I can reply. Nothing else is stored by this website.",
   "form_submit": "Send message",
   "form_sending": "Sending...",
   "form_success": "Thank you! Your message has been sent.",
@@ -152,6 +150,14 @@
   "err_email_invalid": "Please enter a valid email address.",
   "err_message_required": "Please write at least 10 characters.",
   "err_consent_required": "Please accept the privacy statement to send the message.",
-  "privacy_statement": "Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form sends your name, email and message to Formspree only when you press Send. The hosting provider and the Tailwind CDN may log standard technical request data, such as your IP address.",
-  "footer_built": "Built with HTML, Tailwind CSS and vanilla JS"
+  "footer_built": "Built with HTML, Tailwind CSS and vanilla JS",
+  "page_title": "Akerke · Personal Website",
+  "page_description": "Aldari Akerke Asylbekkyzy: Information Systems student at KBTU, coder, machine learning enthusiast, chess player, multilingual.",
+  "aria_back_to_top": "Back to top",
+  "aria_choose_language": "Choose language",
+  "aria_open_menu": "Open menu",
+  "aria_close_menu": "Close menu",
+  "contact_text": "Have a question, an idea, or an opportunity? Write a message below.",
+  "form_consent": "I agree that my name, email and message are sent to a Telegram bot so that the site owner can reply. Nothing else is stored by this website.",
+  "privacy_statement": "Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form sends your name, email and message to the site owner via a Telegram bot only when you press Send. The hosting provider may log standard technical request data, such as your IP address."
 }

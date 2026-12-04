@@ -102,9 +102,28 @@
     }
 
     // The form is not connected to Formspree yet
-    if (form.action.includes("YOUR_FORM_ID")) {
-      setStatus(messages.form_not_configured || "", "error");
-      return;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${response.status}`);
+      }
+
+      form.reset();
+      rules.forEach((rule) => {
+        rule.input.setAttribute("aria-invalid", "false");
+        rule.error.classList.add("hidden");
+      });
+      setStatus(messages.form_success || "", "ok");
+    } catch (err) {
+      console.error(err);
+      setStatus(messages.form_error || "", "error");
+    } finally {
+      submitBtn.disabled = false;
     }
 
     submitBtn.disabled = true;

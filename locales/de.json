@@ -137,12 +137,9 @@
   "future_career_desc": "Software-Ingenieurin oder Data Analystin.",
   "contact_eyebrow": "Kontakt",
   "contact_title": "Lass uns sprechen",
-  "contact_text": "Hast du eine Frage, eine Idee oder eine Möglichkeit? Schreib mir eine E-Mail.",
   "form_name_label": "Dein Name",
   "form_email_label": "Deine E-Mail",
   "form_message_label": "Nachricht",
-  "form_consent": "Ich stimme zu, dass meine Nachricht über den Dienst Formspree übermittelt wird, damit ich antworten kann. Diese Website speichert sonst nichts.",
-  "form_submit": "Nachricht senden",
   "form_sending": "Wird gesendet...",
   "form_success": "Danke! Deine Nachricht wurde gesendet.",
   "form_error": "Etwas ist schiefgelaufen. Bitte versuche es erneut oder schreibe an die oben genannte E-Mail.",
@@ -152,6 +149,13 @@
   "err_email_invalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
   "err_message_required": "Bitte schreibe mindestens 10 Zeichen.",
   "err_consent_required": "Bitte bestätige die Datenschutzerklärung, um die Nachricht zu senden.",
-  "privacy_statement": "Datenschutzerklärung: Diese Website ist ein statisches persönliches Portfolio. Sie verwendet keine Cookies, keine Analyse- und keine Tracking-Skripte. Die gewählte Sprache wird nur im lokalen Speicher deines Browsers abgelegt. Das Kontaktformular sendet Name, E-Mail und Nachricht erst beim Klick auf „Nachricht senden“ an den Dienst Formspree. Hosting und Tailwind-CDN können technische Anfragedaten wie die IP-Adresse protokollieren.",
-  "footer_built": "Gebaut mit HTML, Tailwind CSS und Vanilla JS"
+  "page_title": "Akerke · Persönliche Website",
+  "page_description": "Aldari Akerke Asylbekkyzy: Studentin der Informationssysteme an der KBTU, Programmiererin, Interesse an maschinellem Lernen, Schachspielerin, mehrsprachig.",
+  "aria_back_to_top": "Nach oben",
+  "aria_choose_language": "Sprache wählen",
+  "aria_open_menu": "Menü öffnen",
+  "aria_close_menu": "Menü schließen",
+  "contact_text": "Hast du eine Frage, eine Idee oder eine Möglichkeit? Schreib unten eine Nachricht.",
+  "form_consent": "Ich stimme zu, dass mein Name, meine E-Mail und meine Nachricht über einen Telegram-Bot an den Betreiber der Website gesendet werden, damit er antworten kann. Diese Website speichert sonst nichts.",
+  "privacy_statement": "Datenschutzerklärung: Diese Website ist ein statisches persönliches Portfolio. Sie verwendet keine Cookies, keine Analyse- und keine Tracking-Skripte. Die gewählte Sprache wird nur im lokalen Speicher deines Browsers abgelegt. Das Kontaktformular sendet Name, E-Mail und Nachricht erst beim Klick auf „Nachricht senden“ über einen Telegram-Bot an den Betreiber. Hosting kann technische Anfragedaten wie die IP-Adresse protokollieren."
 }

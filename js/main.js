@@ -8,6 +8,14 @@ const STORAGE_KEY = "site-lang";
 // Button code -> JSON file name
 const LANG_FILES = { kz: "kk", ru: "ru", en: "en", de: "de" };
 
+// Shown when a locale file cannot be loaded, so it works even without a dictionary
+const LOAD_ERROR = {
+  kz: "Таңдалған тілді жүктеу мүмкін болмады. Қайтадан көріңіз.",
+  ru: "Не удалось загрузить выбранный язык. Попробуйте ещё раз.",
+  en: "Could not load the selected language. Please try again.",
+  de: "Die ausgewählte Sprache konnte nicht geladen werden. Bitte versuche es erneut.",
+};
+
 /* ==========================================================
    STORAGE HELPERS (guarded: storage may be blocked)
    ========================================================== */
@@ -32,6 +40,7 @@ function saveLang(lang) {
    TRANSLATIONS
    ========================================================== */
 const cache = {};
+let currentDict = null; // dictionary of the active language
 
 async function loadTranslations(lang) {
   if (cache[lang]) return cache[lang];
@@ -59,12 +68,13 @@ async function setLanguage(lang) {
     dict = await loadTranslations(lang);
   } catch (err) {
     console.error(err);
-    if (statusEl) statusEl.textContent = "Could not load the selected language. Please try again.";
+    if (statusEl) statusEl.textContent = LOAD_ERROR[lang];
     return;
   }
 
   if (requestId !== currentRequest) return; // a newer click won
 
+  currentDict = dict;
   if (statusEl) statusEl.textContent = "";
 
   // Text content
@@ -79,11 +89,27 @@ async function setLanguage(lang) {
     if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
   });
 
+  // Accessible names (aria-label)
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+  });
+
+  // Page metadata: title and meta description
+  if (dict.page_title) document.title = dict.page_title;
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription && dict.page_description) {
+    metaDescription.setAttribute("content", dict.page_description);
+  }
+
   document.documentElement.lang = LANG_FILES[lang];
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
   });
+
+  // Refresh the menu button label in the new language, keeping its open/closed state
+  if (menuToggle) setMenuOpen(menuToggle.getAttribute("aria-expanded") === "true");
 
   saveLang(lang);
 }
@@ -103,7 +129,10 @@ const mobileMenu = document.getElementById("mobile-menu");
 
 function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  const label = open
+    ? currentDict?.aria_close_menu ?? "Close menu"
+    : currentDict?.aria_open_menu ?? "Open menu";
+  menuToggle.setAttribute("aria-label", label);
   mobileMenu.classList.toggle("hidden", !open);
 }
 

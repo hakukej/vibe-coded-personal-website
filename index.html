@@ -34,7 +34,7 @@
   <!-- HEADER / NAV -->
   <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-[#0a0a0a]/80 border-b border-[#2a2a2a]">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
-      <a href="#top" class="font-bold text-lg tracking-tight" aria-label="Back to top">
+      <a href="#top" class="font-bold text-lg tracking-tight" aria-label="Back to top" data-i18n-aria="aria_back_to_top">
         Akerke<span class="text-[#c2344f]">.</span>
       </a>
 
@@ -59,7 +59,7 @@
       </ul>
 
       <div class="flex items-center gap-3">
-        <div id="lang-switcher" role="group" aria-label="Choose language"
+        <div id="lang-switcher" role="group" aria-label="Choose language" data-i18n-aria="aria_choose_language"
              class="flex items-center bg-[#141414] border border-[#2a2a2a] rounded-full p-1 text-xs font-semibold">
           <button type="button" data-lang="kz" aria-label="Қазақша" aria-pressed="false"
                   class="lang-btn px-3 py-1.5 rounded-full">KZ</button>
@@ -520,14 +520,12 @@
         <div class="reveal text-center mb-10">
           <p class="text-[#c2344f] font-medium tracking-widest uppercase text-sm mb-3" data-i18n="contact_eyebrow">Contact</p>
           <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold mb-4" data-i18n="contact_title">Let's talk</h2>
-          <p class="text-[#b8b2aa]" data-i18n="contact_text">Have a question, an idea, or an opportunity? Send me an email.</p>
+          <p class="text-[#b8b2aa]" data-i18n="contact_text">Have a question, an idea, or an opportunity? Write a message below.</p>
         </div>
 
         <form id="contact-form" class="reveal card rounded-3xl p-6 sm:p-8 space-y-6"
-              action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+              action="api/contact.php" method="POST" novalidate>
 
-          <!-- Hidden fields for Formspree -->
-          <input type="hidden" name="_subject" value="New message from personal website" />
           <!-- Honeypot: humans leave it empty, bots fill it in -->
           <div class="hidden" aria-hidden="true">
             <label for="cf-gotcha" data-i18n="form_hp_label">Leave this field empty</label>
@@ -563,7 +561,7 @@
               <input id="cf-consent" name="consent" type="checkbox" required
                      aria-describedby="cf-consent-err" aria-invalid="false"
                      class="mt-1 h-5 w-5 accent-[#800020]" />
-              <span data-i18n="form_consent">I agree that my message is sent to Formspree so that I can reply. Nothing else is stored by this website.</span>
+              <span data-i18n="form_consent">I agree that my name, email and message are sent to a Telegram bot so that the site owner can reply. Nothing else is stored by this website.</span>
             </label>
             <p id="cf-consent-err" class="mt-2 text-sm text-[#c2344f] hidden" role="alert"></p>
           </div>
@@ -575,18 +573,13 @@
             <p id="cf-status" role="status" aria-live="polite" class="text-sm min-h-[1.5rem] text-[#b8b2aa]"></p>
           </div>
         </form>
-
-        <p class="reveal mt-8 text-center text-sm text-[#8a847c]">
-          <a href="mailto:aldari.akerke05@gmail.com" class="underline underline-offset-4 hover:text-[#c2344f]"
-             aria-label="Send email to aldari.akerke05@gmail.com">aldari.akerke05@gmail.com</a>
-        </p>
       </div>
     </section>
   </main>
 
   <footer class="py-10 px-4 text-center text-sm text-[#8a847c] border-t border-[#1f1f1f]">
     <p>© <span id="year"></span> Aldari Akerke Asylbekkyzy · <span data-i18n="footer_built">Built with HTML, Tailwind CSS and vanilla JS</span></p>
-    <p class="mt-4 max-w-2xl mx-auto text-xs leading-relaxed" data-i18n="privacy_statement">Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form sends your name, email and message to Formspree only when you press Send. The hosting provider and the Tailwind CDN may log standard technical request data, such as your IP address.</p>
+    <p class="mt-4 max-w-2xl mx-auto text-xs leading-relaxed" data-i18n="privacy_statement">Privacy statement: this website is a static personal portfolio. It does not use cookies, analytics, or tracking scripts. Your language choice is kept only in your browser's local storage. The contact form sends your name, email and message to the site owner via a Telegram bot only when you press Send. The hosting provider may log standard technical request data, such as your IP address.</p>
   </footer>
 
   <!-- Accessible status region for language loading errors -->
