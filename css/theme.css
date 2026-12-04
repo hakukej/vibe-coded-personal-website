@@ -1,0 +1,60 @@
+/* ==========================================================
+   LIGHT THEME
+   The dark design lives in style.css (CSS variables) and in
+   Tailwind arbitrary classes such as bg-[#0a0a0a]. These rules
+   override the arbitrary classes when data-theme="light" is set.
+   ========================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-raised: #f7f3ee;
+  --border: #e2dbd2;
+  --text: #1c1814;
+  --text-muted: #5b544b;
+  --burgundy: #800020;
+  --burgundy-strong: #6e0d25;
+  --burgundy-light: #a8233f;
+  --focus: #a8233f;
+}
+
+html[data-theme="light"] body { background-color: #faf8f5; color: #1c1814; }
+
+/* backgrounds */
+html[data-theme="light"] .bg-\[\#0a0a0a\] { background-color: #faf8f5; }
+html[data-theme="light"] .bg-\[\#0a0a0a\]\/80 { background-color: rgba(250, 248, 245, 0.88); }
+html[data-theme="light"] .bg-\[\#0a0a0a\]\/95 { background-color: rgba(250, 248, 245, 0.97); }
+html[data-theme="light"] .bg-\[\#111111\] { background-color: #f3efea; }
+html[data-theme="light"] .bg-\[\#141414\] { background-color: #ffffff; }
+html[data-theme="light"] .hover\:bg-\[\#1c1c1c\]:hover { background-color: #efe9e1; }
+
+/* text */
+html[data-theme="light"] .text-\[\#f2efea\] { color: #1c1814; }
+html[data-theme="light"] .text-\[\#b8b2aa\] { color: #5b544b; }
+html[data-theme="light"] .text-\[\#8a847c\] { color: #6f675d; }
+html[data-theme="light"] .hover\:text-\[\#f2efea\]:hover { color: #1c1814; }
+html[data-theme="light"] .selection\:text-\[\#f2efea\]::selection { color: #ffffff; }
+
+/* borders */
+html[data-theme="light"] .border-\[\#2a2a2a\] { border-color: #e2dbd2; }
+html[data-theme="light"] .border-\[\#1f1f1f\] { border-color: #ebe5dd; }
+
+/* component details that use fixed dark colours */
+html[data-theme="light"] .card { box-shadow: 0 8px 24px -14px rgba(60, 40, 20, 0.25); }
+html[data-theme="light"] .card:hover { box-shadow: 0 16px 40px -14px rgba(128, 0, 32, 0.22); }
+html[data-theme="light"] .progress-track { background-color: #e9e3db; }
+html[data-theme="light"] .chip { background-color: rgba(128, 0, 32, 0.08); }
+html[data-theme="light"] .chip:hover { background-color: rgba(128, 0, 32, 0.16); }
+html[data-theme="light"] .lang-btn[aria-pressed="true"],
+html[data-theme="light"] .btn-primary { color: #ffffff; }
+
+/* theme button: show the icon of the theme you will switch TO */
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+/* very narrow phones: keep the header on one line */
+@media (max-width: 380px) {
+  .lang-btn { padding-left: 0.5rem; padding-right: 0.5rem; }
+  #lang-switcher { gap: 0; }
+}
